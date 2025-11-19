@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>guess-number</title>
+    <style>
+        body {
+            background-color: grey;
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            gap: 2em;
+        }
+
+        #subt {
+            font-size: 1.5em;
+            background-color: black;
+            color: aliceblue;
+            border-radius: .8em;
+            padding: .2em;
+
+        }
+
+        h1 {
+            font-size: 3em;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <h1>Guess a number</h1>
+
+        <input type="text" id="inpt">
+        <input type="submit" id="subt" value="submit -guesses">
+
+
+    </div>
+    <div id="resultpara">
+        <p>Previous Guesses : <span id="guesses"></span></p>
+        <p>Guesses Remainng : <span id="guesses-remaining">10</span></p>
+        <p id="lorOrhigh"></p>
+    </div>
+
+</body>
+<script>
+   let random = parseInt(Math.random() * 100 + 1)
+
+    const submit = document.querySelector('#subt')
+    const uinput = document.querySelector('#inpt')
+    const guessslot = document.querySelector('#guesses')
+    const Remainng = document.querySelector('#guesses-remaining')
+    const lowOrhig = document.querySelector('#lorOrhigh')
+    const startover = document.querySelector('#resultpara')
+
+    const p = document.createElement('p')
+
+    let prevGuess = [];
+    let numGuess = 1;
+    let playgame = true;
+    if (playgame) {
+        submit.addEventListener('click', function (e) {
+            e.preventDefault()
+            const guess = parseInt(uinput.value)
+            // console.log(guess)
+            validateGuess(guess);
+        })
+    }
+
+    function validateGuess(guess) {
+        if (isNaN(guess)) {
+            alert('please enter a vaild number')
+        } else if (guess < 1) {
+            alert('please enter a number which is greater or equal than 1')
+        } else if (guess > 100) {
+            alert('please enter a  number  which is less than or equal to 100')
+        } else {
+            prevGuess.push(guess)
+            if (numGuess === 10) {
+                displayguess(guess);
+                displayMessage(`Game over... random number :${random}`)
+                endgame();
+            }else{
+                displayguess(guess)
+                checkGuess(guess);
+            }
+        }
+    }
+
+    function checkGuess(guess) {
+        if(guess===random){
+            displayMessage(` you guessed right`);
+            endgame()
+        }else if(guess<random){
+            displayMessage(` your gussed number is low`);
+
+        }else if(guess>random){
+            displayMessage(` your gussed number is high`);
+
+        }
+
+
+    }
+    function displayguess(guess) {
+        uinput.value=''
+        guessslot.innerHTML+=`${guess}, `
+        numGuess++;
+        Remainng.innerHTML=`${11-numGuess}`
+
+
+
+    }
+    function displayMessage(message) {
+        lorOrhigh.innerHTML= `<h2> ${message}</h2>`
+
+    }
+    function endgame() {
+        uinput.value =''
+        uinput.setAttribute('disabled','')
+        p.classList.add('button')
+        p.innerHTML= `<h2 id= "newGame">Start new Game </h2>`
+        startover.appendChild(p);
+        playgame=false;
+        newgame();
+
+
+    }
+    function newgame() {
+        const newgamebutton= document.querySelector('#newGame')
+        newgamebutton.addEventListener('click',function(e){
+            random = parseInt(Math.random() * 100 + 1)
+            prevGuess=''
+            numGuess=1
+            guessslot.innerHTML=''
+            Remainng.innerHTML=`${11-numGuess}`
+            uinput.removeAttribute('disabled');
+            startover.removeChild(p)
+
+            playgame = true;
+
+        })
+    }
+
+
+
+</script>
+
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>stop watch</title>
+    <style>
+        body{
+            background-color: gray;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #container{
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border: .5rem solid black;
+            border-radius: 20px;
+            
+        }
+        #controls button{
+            margin: .9rem;
+            font-size: 1.5rem;
+            border-radius: 1rem;
+            padding: 1rem;
+
+        }
+        #display{
+            font-size: 3rem;
+            display: flex;
+            justify-content: center;
+        }
+        #stopbtn{
+            color: aliceblue;
+            background-color: rgb(207, 69, 69);
+        }
+        #startbtn{
+            color: aliceblue;
+            background-color: rgb(22, 159, 75);
+        }
+        #resetbtn{
+            color: rgb(255, 255, 255);
+            background-color: rgb(51, 170, 214);
+        }
+        h1{
+            font-size: 3rem;;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>
+        STOP WATCH
+    </h1>
+    <div id="container">
+        <div id="display">
+            00:00:00:00
+        </div>
+        <div id="controls">
+            <button id="startbtn" onclick="start()">Start</button>
+            <button id="stopbtn" onclick="stop()">Stop</button>
+            <button id="resetbtn" onclick="reset()">Reset</button>
+        </div>
+
+    </div>
+    
+</body>
+<script src="01javascript.js"></script>
+</html>

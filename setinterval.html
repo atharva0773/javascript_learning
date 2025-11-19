@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>hey javascript</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+//     const saydate = function(){
+//         const start =  new Date().toLocaleString()
+//         console.log(`1   ${start}`)
+//     }
+//     let stopfun =null;
+//    document.getElementById('start').addEventListener('click',()=>{
+//      stopfun = setInterval(saydate,2000);
+//    })
+//    document.getElementById('stop').addEventListener('click',()=>{
+//     clearInterval(stopfun)
+//     console.log("stoped")
+//    })
+
+
+
+
+
+const randomcolor = function(){
+    const hex="0123456789ABCDEF";
+    let color='#'
+    for(let i=0;i<6;i++){
+        color+=hex[Math.floor(Math.random()*16)]
+    }
+    return color;
+}
+
+let intervalId=null;
+const startchangingcolor= function(){
+    if(intervalId==null){
+        intervalId = setInterval(function(){
+            document.body.style.backgroundColor=randomcolor()
+            
+        },1000)
+    }
+}
+const stopchangingcolor= function(){
+    clearInterval(intervalId)
+    
+   intervalId=null;
+    
+}
+
+document.getElementById('start').addEventListener('click',startchangingcolor);
+document.getElementById('stop').addEventListener('click',stopchangingcolor);
+    
+</script>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #container {
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        .btn {
+            width: 100px;
+            height: 100px;
+            border: 2px solid rgb(146, 44, 44);
+            margin: 10px;
+
+        }
+
+        #box {
+            display: flex;
+
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+        }
+
+        #grey {
+            background-color: grey;
+        }
+
+        #blue {
+            background-color: blue;
+        }
+
+        #pink {
+            background-color: pink;
+        }
+
+        #orange {
+            background-color: orange;
+        }
+    </style>
+</head>
+
+<body style="background-color: black; color: aliceblue;">
+
+    <div id="container">
+
+        <h1 style="margin-left: 4rem;"">Color Schema Switcher</h1>
+        <div id="box">
+            <span class="btn" id="grey"></span>
+            <span class="btn" id="blue"></span>
+            <span class="btn" id="pink"></span>
+            <span class="btn" id="orange"></span>
+        </div>
+        <p style="margin-left: 5rem;"> Try clicking on one of the colors
+            above</p>
+        <p style="margin-left: 5rem;"">
+            to change the background color of
+            this page
+            </p>
+    </div>
+</body>
+
+<script>
+    const mylist = document.querySelectorAll(".btn")
+    console.log(mylist)
+    const body = document.querySelector("body")
+
+    mylist.forEach(function (button) {
+        // console.log(button);
+        button.addEventListener('click', function (e) {
+            console.log(e)
+            console.log(e.target)
+            if (e.target.id === 'grey') {
+                body.style.backgroundColor = e.target.id;
+            }
+            if (e.target.id === 'blue') {
+                body.style.backgroundColor = e.target.id;
+            }
+            if (e.target.id === 'pink') {
+                body.style.backgroundColor = e.target.id;
+            }
+            if (e.target.id === 'orange') { 
+                body.style.backgroundColor = e.target.id;
+            }
+
+        })
+    })
+
+
+
+</script>
+
+</html>

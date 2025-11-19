@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI </title>
+    <style>
+        body{
+            background-color: grey;
+        }
+        h1{
+            text-align: center;
+            font-size: 4em;
+        }
+        #container{
+            display: flex;
+            flex-direction: column;
+            gap: 3em;
+            align-items: center;
+        }
+        #height{
+            font-size: 2em;
+
+        }
+        #weight{
+            font-size: 2em;
+
+        }
+        button{
+            font-size: 1.5em;
+            border-radius: .5em;
+            padding: .2em;
+        }
+        #summary{
+            font-size: 1.5em;
+
+        }
+    </style>
+</head>
+<body>
+    <h1>BMI calculator</h1>
+    <form id="container">
+        <div id="height">
+            
+        <label for="height">height in cm :</label>
+        <input id="height-"type="text" >
+        </div>
+        <div id="weight">
+            <label for="weight">weight in kg :</label>
+        <input id="weight-" type="text" >
+        </div>
+        <div id="result"></div>
+
+        <button>Calculate</button>
+        <div id="summary">
+            <p>Under Weight =Less than 18.6</p>
+            <p>Normal Range = 18.6 and 24.9</p>
+            <p>Overweight= Greater than 24.9</p>
+        </div>
+
+
+    </form>
+    
+</body>
+<script>
+    const form = document.querySelector("form")
+    form.addEventListener('submit',function(e){
+        e.preventDefault()
+        const height = parseFloat(document.getElementById("height-").value)
+        const weight = parseFloat(document.getElementById("weight-").value)
+        const result= document.getElementById("result")
+        
+        if(isNaN(height) || height <= 0){
+            result.innerText= `Please give a vaild height ${height} `
+        }else if(weight<0|| isNaN(weight)){
+            result.innerText= `Please give a vaild weight ${weight} `
+        }else{
+            const bmi= (weight/((height*height)/10000)).toFixed(2);
+            if(bmi<18.6){
+                result.innerHTML= `<span> you are under weight ${bmi}</span>`
+            }
+            else if(bmi>=18.6 && bmi<=24.9){
+                result.innerHTML= `<span> you are normal range ${bmi}</span>`
+            }else{
+                result.innerHTML= `<span>you are over weight ${bmi}</span>`
+            }
+        }
+         
+    })
+
+
+
+    
+
+</script>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #212121;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        img {
+            width: 100px;
+            border-radius: 50%;
+            margin-top: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <input type="text" placeholder="enter github username" id="inp">
+        <button id="btn"> get</button>
+        <div id="output"></div>
+    </div>
+
+
+</body>
+<script>
+    const githubdata = function () {
+        const data = document.getElementById('inp').value;
+        const requesturl = `https://api.github.com/users/${data}`
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', requesturl)
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState === 4) {
+                const data = JSON.parse(this.responseText)
+
+                document.getElementById('output').innerHTML = `
+            <p>followers :${data.followers}</p>
+            <img src="${data.avatar_url}" alt="Avatar">
+            `
+            }
+        }
+
+        xhr.send()
+    }
+    document.getElementById('btn').addEventListener('click', githubdata)
+</script>
+
+</html>

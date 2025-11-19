@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">Click Me</button>
+    <div id="container">
+    <p>Hello World</p>
+    <input type="text" id="inp">
+</div>
+<button id="add">Add Item</button>
+</body>
+<script>
+    //  remove event listener
+// function sayHello() {
+//     console.log("Hello");
+// }
+
+// // Add listener
+// document.getElementById("btn")
+//         .addEventListener("click", sayHello);
+
+// // Remove listener after 3 seconds
+// setTimeout(() => {
+//     document.getElementById("btn")
+//             .removeEventListener("click", sayHello);
+//     console.log("Listener removed");
+// }, 3000);
+
+
+
+
+
+
+</script>
+<!-- mutation observer    it is use in texting web apps -->
+<script>
+const container = document.getElementById('container');
+const btn = document.getElementById('add');
+
+const observer = new MutationObserver(mutations => {
+    mutations.forEach(mutation => {
+        console.log("Mutation type:", mutation.type);
+        console.log("Added nodes:", mutation.addedNodes);
+        console.log("Removed nodes:", mutation.removedNodes);
+    });
+});
+
+observer.observe(container, { childList: true, subtree: true });
+
+btn.addEventListener('click', () => {
+    const inputtext =document.getElementById('inp').value
+    const newItem = document.createElement('p');
+    newItem.innerText = `text :${inputtext}`;
+    container.appendChild(newItem);
+});
+</script>
+
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <!-- <div id="parent" style="padding:20px; background:lightblue;">
+  Parent
+  <button id="child">Click Me</button> 
+ </div> -->
+
+ <ul id="container">
+    <li id="a">a</li>
+    <li id="b">b</li>
+    <li id="c">c</li>
+    <li id="d">d</li>
+    <li id="e">e</li>
+   <li> <a href="https://www.google.com" id="google">google</a></li>
+ </ul>
+
+<script>
+//   const parent = document.getElementById("parent");
+
+//   const child = document.getElementById("child");
+
+//   // Capturing phase listener (runs while going down)
+ 
+
+//   // Bubbling phase listener (runs while coming up)
+//   parent.addEventListener("click", (e) => {
+     
+//     console.log("Parent (bubbling)");
+//   },false);
+  
+//    parent.addEventListener("click", () => {
+//     console.log("Parent (capturing)");
+//   },true);
+
+  // Target element listener
+//   child.addEventListener("click", (e) => {
+
+//     console.log("Child (target)");
+//      e.stopPropagation()
+//   },true);
+
+
+// document.getElementById('container').addEventListener('click',()=>{
+//     console.log("clicked  the container ");
+// })
+// document.getElementById('a').addEventListener('click',()=>{
+//     console.log("clicked  the a ");
+// })
+// document.getElementById('b').addEventListener('click',(e)=>{
+//     console.log("clicked  the b ");
+//     e.stopPropagation();
+// })
+// document.getElementById('google').addEventListener('click',(e)=>{
+//   console.log("clicked  the google")
+//   e.preventDefault();
+// })
+
+
+document.querySelector('#container').addEventListener('click',(e)=>{
+  console.log(e.target);
+  let removeit = e.target
+  removeit.remove();
+
+})
+</script>
+
+</body>
+</html>
